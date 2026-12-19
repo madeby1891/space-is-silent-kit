@@ -1,0 +1,534 @@
+[
+ {
+  "id": "hi-ray",
+  "text": "Ray here, flight director. Signal is strong. Welcome aboard, pilot."
+ },
+ {
+  "id": "hi-maya",
+  "text": "Maya here, engineer. Your ship is fueled and ready. Try not to break her."
+ },
+ {
+  "id": "hi-lee",
+  "text": "Lee here, science officer. Wait until you see what is out there."
+ },
+ {
+  "id": "hi-jay",
+  "text": "Jay here, comms director. I run the translator. Good to see you, pilot."
+ },
+ {
+  "id": "open",
+  "text": "Pilot, we picked up a faint signal from Alpha Centauri. Your ship is going to follow it."
+ },
+ {
+  "id": "id-ask",
+  "text": "Before we launch, pilot, what is your name? Spell it for me."
+ },
+ {
+  "id": "id-sign",
+  "text": "Do you have a sign name? Show me, and I will learn it."
+ },
+ {
+  "id": "id-meet",
+  "text": "Good to meet you."
+ },
+ {
+  "id": "id-back",
+  "text": "Welcome back."
+ },
+ {
+  "id": "id-skip",
+  "text": "No problem. I will call you pilot."
+ },
+ {
+  "id": "id-check",
+  "text": "The signal is weak out here. Show me your sign name, so I know it is you."
+ },
+ {
+  "id": "id-ok",
+  "text": "That is you. Identity confirmed."
+ },
+ {
+  "id": "home-ask",
+  "text": "Where is home, pilot? Spell it for me, or show me its sign."
+ },
+ {
+  "id": "home-meet",
+  "text": "A good place to come back to."
+ },
+ {
+  "id": "home-skip",
+  "text": "That is fine. On we go."
+ },
+ {
+  "id": "ship-ask",
+  "text": "Every pilot names their ship. What is yours called? Spell it for me."
+ },
+ {
+  "id": "ship-meet",
+  "text": "A good name for a ship."
+ },
+ {
+  "id": "ship-skip",
+  "text": "Then she stays the Wisconsin. A fine old name."
+ },
+ {
+  "id": "dest-ask",
+  "text": "Where do you most want to go, pilot? A planet, a star, a galaxy. Spell it."
+ },
+ {
+  "id": "dest-new",
+  "text": "That is a new one for our charts. I am adding it now."
+ },
+ {
+  "id": "dest-skip",
+  "text": "No destination yet. We will follow the signal and see."
+ },
+ {
+  "id": "dest-here",
+  "text": "Look. There it is. You wanted to see this one."
+ },
+ {
+  "id": "dest-moon",
+  "text": "The Moon. Twelve people have walked there. We will pass right by it."
+ },
+ {
+  "id": "dest-mars",
+  "text": "Mars. A day there is almost as long as ours. It is on our way."
+ },
+ {
+  "id": "dest-jupiter",
+  "text": "Jupiter. All the other planets would fit inside it. We fly right past."
+ },
+ {
+  "id": "dest-saturn",
+  "text": "Saturn. Its rings are ice, and it would float in water. It is on our way."
+ },
+ {
+  "id": "dest-centauri",
+  "text": "Alpha Centauri. The nearest stars to ours. That is where the signal comes from."
+ },
+ {
+  "id": "dest-mercury",
+  "text": "Mercury. The fastest planet. Its year is only eighty eight days."
+ },
+ {
+  "id": "dest-venus",
+  "text": "Venus. The hottest planet. A day there is longer than its year."
+ },
+ {
+  "id": "dest-uranus",
+  "text": "Uranus. It spins on its side, and one season lasts twenty one years."
+ },
+ {
+  "id": "dest-neptune",
+  "text": "Neptune. Its winds are the fastest in the solar system."
+ },
+ {
+  "id": "dest-pluto",
+  "text": "Pluto. It has a heart shaped plain of ice. A long way out."
+ },
+ {
+  "id": "dest-sun",
+  "text": "The Sun. A million Earths would fit inside it. We will keep our distance."
+ },
+ {
+  "id": "dest-europa",
+  "text": "Europa. Under its ice is an ocean with more water than Earth."
+ },
+ {
+  "id": "dest-titan",
+  "text": "Titan. The only moon with thick air, and lakes on its surface."
+ },
+ {
+  "id": "dest-sirius",
+  "text": "Sirius. The brightest star in our night sky."
+ },
+ {
+  "id": "dest-polaris",
+  "text": "The North Star. Sailors steered by it for hundreds of years."
+ },
+ {
+  "id": "dest-andromeda",
+  "text": "Andromeda. The nearest big galaxy. Its light takes two and a half million years to reach us."
+ },
+ {
+  "id": "dest-milkyway",
+  "text": "The Milky Way. You are already in it. So are we."
+ },
+ {
+  "id": "dest-earth",
+  "text": "Earth. Home. We will bring you back. I promise."
+ },
+ {
+  "id": "up-1o",
+  "text": "Upgrade one, the reader. It reads your hands right here on your ship. Nothing leaves."
+ },
+ {
+  "id": "up-2o",
+  "text": "Upgrade two, the ship's memory. Your name and your home stay on board, and nowhere else."
+ },
+ {
+  "id": "up-goo",
+  "text": "Training complete. When you are ready to launch, give me a thumbs up."
+ },
+ {
+  "id": "a-feel-a",
+  "text": "Ready is good. So is your ship."
+ },
+ {
+  "id": "a-feel-b",
+  "text": "Nervous means you care. We have you."
+ },
+ {
+  "id": "a-feel-c",
+  "text": "Both. That is exactly right before a launch."
+ },
+ {
+  "id": "a-miss-a",
+  "text": "Family. We will get you home to them."
+ },
+ {
+  "id": "a-miss-b",
+  "text": "Friends. Save them a good story."
+ },
+ {
+  "id": "a-eat-a",
+  "text": "Pizza. Now I am hungry too."
+ },
+ {
+  "id": "a-eat-b",
+  "text": "Ice cream. In space it floats. Worth the trip home."
+ },
+ {
+  "id": "a-eat-c",
+  "text": "Home cooking. Nothing out here comes close."
+ },
+ {
+  "id": "a-see-a",
+  "text": "Earth. Everyone you know is on that blue dot."
+ },
+ {
+  "id": "a-see-b",
+  "text": "Stars. More than you can see from the ground."
+ },
+ {
+  "id": "a-quiet-a",
+  "text": "Good. A signing ship is a quiet ship."
+ },
+ {
+  "id": "a-quiet-b",
+  "text": "Too loud? Check the fans. Your crew signs, so it should be quiet."
+ },
+ {
+  "id": "a-say-a",
+  "text": "Hello. Simple and friendly. I like it."
+ },
+ {
+  "id": "a-say-b",
+  "text": "Who are you. A fair question out here."
+ },
+ {
+  "id": "a-say-c",
+  "text": "ILY. Then they will know who we are."
+ },
+ {
+  "id": "a-tell-a",
+  "text": "I will tell them you are safe."
+ },
+ {
+  "id": "a-tell-b",
+  "text": "I will tell them. They miss you too."
+ },
+ {
+  "id": "a-why-a",
+  "text": "The stars. They got me too."
+ },
+ {
+  "id": "a-why-b",
+  "text": "The adventure. You picked the right job."
+ },
+ {
+  "id": "up-0",
+  "text": "Space is silent, and so is this ship. We sign. I am switching on four comms upgrades."
+ },
+ {
+  "id": "up-1",
+  "text": "Upgrade one, the translator. Sign to me and your words appear. A thumbs up sends them."
+ },
+ {
+  "id": "q-feel",
+  "text": "Try it now. How are you feeling about this flight?"
+ },
+ {
+  "id": "up-2",
+  "text": "Upgrade two, the long range link. Watch the line at the top. It shows where your message is."
+ },
+ {
+  "id": "q-miss",
+  "text": "Here is a question for the trip. Do you miss your family or your friends more?"
+ },
+ {
+  "id": "up-3",
+  "text": "Upgrade three, crew channels. Four of us are on this call. Ask for any of us by name."
+ },
+ {
+  "id": "up-4",
+  "text": "Last upgrade, the nav computer. At every stop there is a call to make. Sign A or B."
+ },
+ {
+  "id": "up-go",
+  "text": "Training complete. When you are ready to launch, tell me to plot the course."
+ },
+ {
+  "id": "side-0",
+  "text": "While we fly, tell me. What will you eat first when you get home?"
+ },
+ {
+  "id": "side-1",
+  "text": "Look out your window. What do you see?"
+ },
+ {
+  "id": "side-quiet",
+  "text": "The space station was so loud its crews lost sleep. Is your ship quiet enough to sleep?"
+ },
+ {
+  "id": "side-2",
+  "text": "Tell me something. Why did you want to be a pilot?"
+ },
+ {
+  "id": "side-3",
+  "text": "If someone is out there, what will you say to them first?"
+ },
+ {
+  "id": "side-4",
+  "text": "What should we tell everyone back home?"
+ },
+ {
+  "id": "ask-0",
+  "text": "Launch window is open. Do we launch east, with Earth's spin, or west against it?"
+ },
+ {
+  "id": "ask-1",
+  "text": "Solar flare in two minutes. Outrun it at full power, or hide behind the Moon?"
+ },
+ {
+  "id": "ask-2",
+  "text": "Orders from home are already twelve minutes old. Wait for new orders, or decide ourselves?"
+ },
+ {
+  "id": "ask-3",
+  "text": "Asteroid belt ahead. Weave hard through the rocks, or fly straight on?"
+ },
+ {
+  "id": "ask-4",
+  "text": "Not enough speed for the long dark. Slingshot around Jupiter, or burn the last of our fuel?"
+ },
+ {
+  "id": "ask-5",
+  "text": "The water tank cracked. Skim ice from Saturn's rings, or turn back for Earth?"
+ },
+ {
+  "id": "ask-6",
+  "text": "The Sun is too faint to power us. Bigger solar panels, or the nuclear battery?"
+ },
+ {
+  "id": "why-0",
+  "text": "East. Earth spins that way at sixteen hundred kilometers an hour. Free speed."
+ },
+ {
+  "id": "why-1",
+  "text": "A flare moves near light speed. Nothing outruns it, but the Moon is a lot of rock."
+ },
+ {
+  "id": "why-2",
+  "text": "A question and its answer take twenty four minutes from Mars. Out here, you lead."
+ },
+ {
+  "id": "why-3",
+  "text": "The belt is mostly empty. Big rocks are often a million kilometers apart."
+ },
+ {
+  "id": "why-4",
+  "text": "Jupiter's gravity throws you faster for free. Both Voyager probes did exactly this."
+ },
+ {
+  "id": "why-5",
+  "text": "Saturn's rings are mostly ice. Ice makes water, and water makes air and fuel."
+ },
+ {
+  "id": "why-6",
+  "text": "Out here the Sun is just a bright star. Voyager runs on nuclear power too."
+ },
+ {
+  "id": "hint-0",
+  "text": "Earth is already spinning. Go with it, not against it."
+ },
+ {
+  "id": "hint-1",
+  "text": "A flare moves at nearly light speed. What could block it?"
+ },
+ {
+  "id": "hint-2",
+  "text": "Count it. Twelve minutes there, twelve minutes back."
+ },
+ {
+  "id": "hint-3",
+  "text": "Movies make it look crowded. Space is very, very big."
+ },
+ {
+  "id": "hint-4",
+  "text": "Jupiter is the heaviest planet. What can its gravity do for us?"
+ },
+ {
+  "id": "hint-5",
+  "text": "What are Saturn's rings made of?"
+ },
+ {
+  "id": "hint-6",
+  "text": "Step back from a lamp and the light fades fast."
+ },
+ {
+  "id": "right-a",
+  "text": "Good call, pilot. Course locked."
+ },
+ {
+  "id": "right-b",
+  "text": "That is the one. Engines firing."
+ },
+ {
+  "id": "right-c",
+  "text": "Nav agrees. Nice flying, pilot."
+ },
+ {
+  "id": "wrong-a",
+  "text": "Bad call. We took a hit. Think it through again."
+ },
+ {
+  "id": "wrong-c",
+  "text": "No, that cost us. Pick again, pilot."
+ },
+ {
+  "id": "ack-e",
+  "text": "Copy. Our answer is on its way."
+ },
+ {
+  "id": "ack-f",
+  "text": "Got it. Stand by for our reply."
+ },
+ {
+  "id": "wait-c",
+  "text": "Hang tight. Your message has a long way to travel."
+ },
+ {
+  "id": "wait-d",
+  "text": "Almost there. The translator is signing our reply now."
+ },
+ {
+  "id": "wait-f",
+  "text": "Every message crosses the gap twice. That is the price of exploring."
+ },
+ {
+  "id": "rb-heading",
+  "text": "While we wait, read me the heading code on your dashboard. Spell it for me."
+ },
+ {
+  "id": "rb-band",
+  "text": "While our answer travels, read me back your signal band. Spell it."
+ },
+ {
+  "id": "rb-hatch",
+  "text": "While we wait, confirm the hatch code on your dashboard. Spell it for me."
+ },
+ {
+  "id": "rb-count",
+  "text": "Count us down, pilot. Three, two, one. Sign the numbers."
+ },
+ {
+  "id": "rb-fuel",
+  "text": "Before we go, read me the fuel reading on your dashboard. Sign the numbers."
+ },
+ {
+  "id": "rb-go",
+  "text": "Liftoff. Here we go."
+ },
+ {
+  "id": "rb-ok",
+  "text": "Copy. That matches what we have."
+ },
+ {
+  "id": "rb-miss",
+  "text": "No problem. I can see it from here."
+ },
+ {
+  "id": "say-yes",
+  "text": "Yes."
+ },
+ {
+  "id": "say-no",
+  "text": "No."
+ },
+ {
+  "id": "say-hello",
+  "text": "Hello! Good to see you."
+ },
+ {
+  "id": "say-thanks",
+  "text": "Thank you, pilot."
+ },
+ {
+  "id": "say-welcome",
+  "text": "You are welcome."
+ },
+ {
+  "id": "say-again",
+  "text": "Say that again? The signal broke up."
+ },
+ {
+  "id": "say-fine",
+  "text": "We are all fine down here. We miss you."
+ },
+ {
+  "id": "say-funny",
+  "text": "Ha. You are funny."
+ },
+ {
+  "id": "say-dunno",
+  "text": "I do not know. I will find out."
+ },
+ {
+  "id": "say-safe",
+  "text": "Be safe out there."
+ },
+ {
+  "id": "say-proud",
+  "text": "We are proud of you."
+ },
+ {
+  "id": "say-ready",
+  "text": "Ready when you are."
+ },
+ {
+  "id": "say-bye",
+  "text": "Goodbye for now. Fly safe."
+ },
+ {
+  "id": "say-ai",
+  "text": "I am an AI playing Mission Control for this demo."
+ },
+ {
+  "id": "signal",
+  "text": "Look up. Every star around you is moving. They are gathering into a shape."
+ },
+ {
+  "id": "signal-2",
+  "text": "You know that shape. The whole sky is saying it to you. Answer them."
+ },
+ {
+  "id": "done",
+  "text": "You answered the stars. The crossing is complete. We are so proud of you."
+ },
+ {
+  "id": "done-2",
+  "text": "ILY, pilot. Always."
+ }
+]
