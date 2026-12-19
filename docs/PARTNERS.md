@@ -11,11 +11,11 @@ Making a pack, playing it yourself, sharing the zip and publishing what you find
 | A signing pack | Your system's performance of the crew's 133 lines (`script.json`) | Your name in the game's Signed by list. They choose who signs for Mission Control. |
 | An avatar | A 3D character in VRM format | A character they can fly as, or seat at Mission Control. It signs every pack. |
 
-To build the motion or the mirror into your own game, see the licence page: https://madeby1891.com/spaceissilent/build/licence/
+To build the motion or the mirror into your own game, see the licence page: https://avatarwhosigns.com/build/licence/
 
 ## Steps
 
-1. **Apply**: https://madeby1891.com/spaceissilent/partners/apply/
+1. **Apply**: https://avatarwhosigns.com/partners/apply/
 2. **Review.** A person reads every application and writes back. Nothing is automatic.
 3. **Send your pack.** Make it in Pack Studio or with this kit. Check it first with `tools/check-pack.ts`.
 4. **Bench.** We run the same bench on every pack and send you the report card: your pack beside the reference pack, measure by measure.

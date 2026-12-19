@@ -16,11 +16,11 @@ Everything you need to make the Mission Control crew sign with your own signer, 
 ## Make a pack
 
 1. Have your signer perform each line of `script.json` on video. Name each video after its line: `hi-ray.mp4`.
-2. Open Pack Studio: https://madeby1891.com/spaceissilent/play/?studio=1
+2. Open Pack Studio: https://avatarwhosigns.com/space/play/?studio=1
 3. Say whose signing it is and choose the videos. They are read into motion in your browser. Nothing is uploaded.
 4. Play the game with your pack, and download it as a zip to share.
 
-If your system already produces body, hand and face motion, write the line files yourself (see `format/types.ts` and https://madeby1891.com/spaceissilent/build/motion/), zip them with a `pack.json`, and open the zip in Pack Studio.
+If your system already produces body, hand and face motion, write the line files yourself (see `format/types.ts` and https://avatarwhosigns.com/build/motion/), zip them with a `pack.json`, and open the zip in Pack Studio.
 
 ## Check a pack
 
@@ -32,7 +32,7 @@ It runs `manifestProblems` and `lineProblems` from `format/packs.ts`, the same t
 
 ## Be offered to every player
 
-Anyone can make a pack, play it and share the zip. Having your pack or your avatar listed inside the game for every player is the partner program: you apply, the pack is reviewed and benched the same way as every other, and a Deaf native signer approves it before players see it. There is a review fee and a yearly listing fee. See `docs/PARTNERS.md`, or apply at https://madeby1891.com/spaceissilent/partners/
+Anyone can make a pack, play it and share the zip. Having your pack or your avatar listed inside the game for every player is the partner program: you apply, the pack is reviewed and benched the same way as every other, and a Deaf native signer approves it before players see it. There is a review fee and a yearly listing fee. See `docs/PARTNERS.md`, or apply at https://avatarwhosigns.com/partners/
 
 ## How the game uses Sign-Speak
 
@@ -43,14 +43,14 @@ Space Is Silent: Mission Control was built for Sign-Speak's IRIS 5 Hackathon. Th
 - `sign-speak/browser/turns.ts`: reading in turns. The page sees the hands come up and the thumbs-up that ends a message, and sends `slr.start` and `slr.stop`, so each message is read whole.
 - `sign-speak/browser/readingLog.ts`: a log of every reading, kept in the browser only, with Sign-Speak's call and request ids.
 
-The secret key stays on the server. The game's Mirror engine, which reads video into motion, is not in this repository. It can be licensed: https://madeby1891.com/spaceissilent/build/licence/
+The secret key stays on the server. The game's Mirror engine, which reads video into motion, is not in this repository. It can be licensed: https://avatarwhosigns.com/build/licence/
 
-How it fits together, with the measured timings: https://madeby1891.com/spaceissilent/how-it-works/live-link/
+How it fits together, with the measured timings: https://avatarwhosigns.com/space/how-it-works/live-link/
 
 ## Terms
 
-Free for research and independent use under the PolyForm Noncommercial License 1.0.0 (`LICENSE.md`). Anything sold or used to make money needs a licence: https://madeby1891.com/spaceissilent/build/licence/
+Free for research and independent use under the PolyForm Noncommercial License 1.0.0 (`LICENSE.md`). Anything sold or used to make money needs a licence: https://avatarwhosigns.com/build/licence/
 
-Required Notice: Copyright 2026 Made By 1891 (https://madeby1891.com/spaceissilent/)
+Required Notice: Copyright 2026 Made By 1891 (https://avatarwhosigns.com/space/)
 
 The two example lines were signed by Sign-Speak's generation API. Sign-Speak's own terms apply to its service.
