@@ -15,8 +15,8 @@ To build the motion or the mirror into your own game, see the licence page: http
 
 ## Steps
 
-1. **Apply**: https://madeby1891.com/spaceissilent/partners/apply/
-2. **Review.** Anthony Mowl reads every application himself and writes back. Nothing is automatic.
+1. **Apply**: https://madeby1891.com/spaceissilent/partners/
+2. **Review.** A person reads every application and writes back. Nothing is automatic.
 3. **Send your pack.** Make it in Pack Studio or with this kit. Check it first with `tools/check-pack.ts`.
 4. **Bench.** We run the same bench on every pack and send you the report card: your pack beside the reference pack, measure by measure.
 5. **Listed.** Once approved, your pack is added to the game's signed catalog and players can choose it.
