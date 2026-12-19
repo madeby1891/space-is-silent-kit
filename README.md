@@ -7,6 +7,10 @@ Everything you need to make the Mission Control crew sign with your own signer, 
 - `format/types.ts`: the motion format, with every field explained. `MirrorPose` is one frame.
 - `example/`: a small pack, `pack.json` and two lines signed by Sign-Speak.
 - `sign-speak/`: how the game uses Sign-Speak's API. See below.
+- `docs/PACK-FORMAT.md`: the pack format, field by field, with its limits and its versioning.
+- `tools/check-pack.ts`: checks a pack folder from the command line with the game's own checker.
+- `docs/PARTNERS.md`: how a pack or an avatar comes to be offered to every player.
+- `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`.
 - `LICENSE.md`: the terms.
 
 ## Make a pack
@@ -17,6 +21,18 @@ Everything you need to make the Mission Control crew sign with your own signer, 
 4. Play the game with your pack, and download it as a zip to share.
 
 If your system already produces body, hand and face motion, write the line files yourself (see `format/types.ts` and https://madeby1891.com/spaceissilent/build/motion/), zip them with a `pack.json`, and open the zip in Pack Studio.
+
+## Check a pack
+
+```
+npx tsx tools/check-pack.ts example
+```
+
+It runs `manifestProblems` and `lineProblems` from `format/packs.ts`, the same two functions the game runs, and lists the lines of the script the pack does not have yet. It reads files and prints. It sends nothing.
+
+## Be offered to every player
+
+Anyone can make a pack, play it and share the zip. Having your pack or your avatar listed inside the game for every player is the partner program: you apply, the pack is reviewed and benched the same way as every other, and a Deaf native signer approves it before players see it. There is a review fee and a yearly listing fee. See `docs/PARTNERS.md`, or apply at https://madeby1891.com/spaceissilent/partners/
 
 ## How the game uses Sign-Speak
 
