@@ -11,6 +11,10 @@
  *   Nothing begins again until that hand has moved on.
  * - A message that runs very long is ended and the next begun, so its words
  *   are not held back.
+ *
+ * Deaf engineering: lowering the hands is how a signer ends a thought. It is
+ * the full stop. That is why a message ends on hands down, and not on a
+ * timer or on the text going quiet. There is no silence to listen for. Anthony
  */
 export type TurnEvent = "begin" | "end" | null;
 

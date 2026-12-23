@@ -1,6 +1,6 @@
 /**
  * A log of everything Sign-Speak reads from the camera, kept in this browser
- * only (Anthony, 2026-12-16).
+ * only.
  *
  * The words shown while you sign are Sign-Speak's guesses, and they change as
  * it reads. Some guesses have held names and organizations nobody signed, so

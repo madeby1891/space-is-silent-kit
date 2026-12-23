@@ -12,11 +12,12 @@ Everything you need to make the Mission Control crew sign with your own signer, 
 - `docs/PARTNERS.md`: how a pack or an avatar comes to be offered to every player.
 - `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`.
 - `LICENSE.md`: the terms.
+- `BUILT_FROM`: the commit of the game's own code these files were copied from.
 
 ## Make a pack
 
 1. Have your signer perform each line of `script.json` on video. Name each video after its line: `hi-ray.mp4`.
-2. Open Pack Studio: https://avatarwhosigns.com/space/play/?studio=1
+2. Open Pack Studio: https://avatarwhosigns.com/build/pack-studio/
 3. Say whose signing it is and choose the videos. They are read into motion in your browser. Nothing is uploaded.
 4. Play the game with your pack, and download it as a zip to share.
 

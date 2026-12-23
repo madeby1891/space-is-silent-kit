@@ -51,9 +51,17 @@ export type RawFrame = {
 export type Quat = [number, number, number, number]; // x, y, z, w
 
 export type HandPose = {
-  /** Hand frame → world. */
+  /** Hand → world (see SPACE). The hand's own axes: y along the fingers, z out
+   *  of the palm, x to the thumb on a right hand and away from it on a left. */
   rot: Quat;
-  /** 21 joint angles, see handModel. */
+  /** 21 joint angles, radians; all zero is a flat hand, fingers together, the
+   *  thumb relaxed beside it. Four for each finger (index, middle, ring,
+   *  little): knuckle bend, knuckle spread, middle joint bend, end joint bend.
+   *  Then the thumb: three turn its base (one rotation vector in its own axes:
+   *  y along the relaxed thumb, z the way its tip goes when it folds, x = y × z
+   *  the hinge), then its middle joint and its end joint. A bend is + toward
+   *  the palm, a spread + toward the little finger. A left hand has the angles
+   *  of the right hand it is in a mirror. */
   angles: number[];
   /** How well the model sat on the picture, hand units (lower is better). */
   err: number;
@@ -96,8 +104,12 @@ export type MirrorPose = {
   headRested?: boolean;
   /** Face scores in ARKIT order, raw from the model. */
   face: number[] | null;
-  /** Brow lift measured off the face mesh, signed, roughly −1…1 per side
-   *  [left, right]; null without a face. */
+  /** How high each brow sits above its own eye [left, right], along the
+   *  head's own up, measured off the face mesh with depth counted in, from
+   *  the line between the eye's two corners (a blink moves the lid), in
+   *  eye-spans (from one eye's outer corner to the other's). On a relaxed
+   *  face about 0.2 to 0.3, each signer their own, so it means nothing by
+   *  itself, only against `Neutral.brow`. Null without a face. */
   brow: [number, number] | null;
   arms: { left: ArmPose | null; right: ArmPose | null };
   hands: { left: HandPose | null; right: HandPose | null };
@@ -160,8 +172,13 @@ export type Take = {
   createdAt: number;
   durationMs: number;
   frames: RawFrame[];
-  /** Neutral captured for this take (head + face), if one was set. */
+  /** The signer's resting face. `brow` is there only if they set it (Set
+   *  neutral). Otherwise it is learned from the take's own frames. */
   neutral?: Neutral;
+  /** 2: `neutral.brow` is measured as `MirrorPose.brow` is. A take without
+   *  this holds one that was read off the picture, where a nod moves it, so
+   *  that one is learned from the frames too. */
+  version?: 2;
   /** Blob id of the camera video, when it was kept. */
   videoBlobId?: string;
   /** The part that is kept when the take is used as a clip: [from, to] in ms
@@ -172,8 +189,8 @@ export type Take = {
 export type Neutral = {
   /** A head direction to be taken as "straight". With `headPinned` it is one
    *  the signer set on purpose (Set neutral), and is applied on top of the
-   *  smoother's own rest; without, it is the old kind (one instant after the
-   *  camera started) and is used only for poses the smoother has not rested. */
+   *  smoother's own rest; without, it was taken at one instant after the
+   *  camera started, and is used only for poses the smoother has not rested. */
   head: Quat | null;
   headPinned?: boolean;
   face: number[] | null;
@@ -196,5 +213,4 @@ export const ARKIT = [
   "mouthUpperUpLeft", "mouthUpperUpRight", "noseSneerLeft", "noseSneerRight",
   "tongueOut",
 ] as const;
-export type ArkitName = (typeof ARKIT)[number];
 export const ARKIT_INDEX: Record<string, number> = Object.fromEntries(ARKIT.map((n, i) => [n, i]));

@@ -16,24 +16,53 @@
 import { logReading } from "./readingLog";
 
 /** the height of the picture Sign-Speak is sent, in pixels */
-export const SEND_HEIGHT = 480;
+const SEND_HEIGHT = 480;
 // (a 16:9 camera is sent 640 × 360: a width that is not even, such as 853, was read as nothing in tests)
 export const SIGN_SPEAK_WORKER = "https://your-worker.example";
+/** how long `signText` waits for a video to be made, and how often it asks */
+const GENERATE_MAX_MS = 90_000;
+const GENERATE_POLL_MS = 1000;
+/** how many of the conversation's latest turns the AI partner is given */
+const REPLY_TURNS = 16;
+/** the wait before asking once more for a session whose slot was still taken */
+const SLOT_RETRY_MS = 1500;
+/** the longest the call's offer waits for its network candidates */
+const ICE_GATHER_MS = 3000;
+/** a session's length when the worker does not say, in seconds */
+const SESSION_DEFAULT_S = 120;
+/** how long before a session runs out a new one is opened, in seconds: in turns, and reading continuously */
+const RENEW_LEAD_TURNS_S = 16;
+const RENEW_LEAD_S = 3;
+/** in turns, how many seconds more a renewal waits for a message or the avatar to finish */
+const RENEW_SLACK_S = 12;
+/** how many frames from before a message's start Sign-Speak is asked to read */
+const PREROLL_FRAMES = 8;
+/** the longest text the avatar is asked to sign live, in characters */
+const LIVE_TEXT_MAX = 2000;
 
-export type Signed = {
-  blob: Blob;
-  durationSec: number | null;
-  segments: { start: number; end: number; text: string }[];
-};
+export type Signed = { blob: Blob };
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** one event to Sign-Speak on a call's data channel, if the channel is open */
+function sendEvent(dc: RTCDataChannel, ev: Record<string, unknown>): void {
+  if (dc.readyState === "open") dc.send(JSON.stringify({ ...ev, event_id: crypto.randomUUID() }));
+}
+
+/** tell the worker a session is over, so its unused seconds and its slot are given back */
+const freeSession = (sessionId: string): Promise<void> =>
+  fetch(`${SIGN_SPEAK_WORKER}/realtime/end?session=${encodeURIComponent(sessionId)}`, { method: "POST", keepalive: true })
+    .then(() => undefined)
+    .catch(() => undefined);
 
 /** Why a request to the worker was refused, in words for the page. */
 function refusal(code: unknown): string {
   switch (code) {
     case "daily_limit":
-    case "out_of_quota":
+    case "service_limit":
       return "Today's allowance for Sign-Speak is used up. Try again tomorrow.";
+    case "out_of_quota":
+      return "Sign-Speak's minutes for this game are used up, so it cannot read your signing. Type to the crew instead.";
     case "busy":
     case "already_live":
       return "Sign-Speak is busy. Try again in a moment.";
@@ -48,24 +77,20 @@ function refusal(code: unknown): string {
   }
 }
 
-export async function signText(
-  text: string,
-  opts: { avatar?: string; signal?: AbortSignal; onStatus?: (s: string) => void } = {},
-): Promise<Signed> {
+export async function signText(text: string, opts: { signal?: AbortSignal } = {}): Promise<Signed> {
   const base = SIGN_SPEAK_WORKER;
   const r = await fetch(`${base}/sign/generate?demo=1`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ text, avatar: opts.avatar }),
+    body: JSON.stringify({ text }),
     signal: opts.signal,
   });
   const started = (await r.json().catch(() => ({}))) as { id?: string; code?: string };
   if (!r.ok || !started.id) throw new Error(refusal(started.code));
-  opts.onStatus?.("Sign-Speak is signing it");
-  const until = Date.now() + 90_000;
-  let done: { status?: string; duration_sec?: number | null; segments?: Signed["segments"] } = {};
+  const until = Date.now() + GENERATE_MAX_MS;
+  let done: { status?: string } = {};
   while (Date.now() < until) {
-    await wait(1000);
+    await wait(GENERATE_POLL_MS);
     if (opts.signal?.aborted) throw new DOMException("aborted", "AbortError");
     const g = await fetch(`${base}/sign/generate/${encodeURIComponent(started.id)}`, { signal: opts.signal });
     done = (await g.json().catch(() => ({}))) as typeof done;
@@ -75,16 +100,18 @@ export async function signText(
   if (done.status !== "completed") throw new Error("Sign-Speak took too long.");
   const v = await fetch(`${base}/sign/generate/${encodeURIComponent(started.id)}/video`, { signal: opts.signal });
   if (!v.ok) throw new Error("The signing could not be fetched.");
-  return { blob: await v.blob(), durationSec: done.duration_sec ?? null, segments: done.segments ?? [] };
+  return { blob: await v.blob() };
 }
 
-/** The AI partner's next line, given the conversation so far (oldest first). */
-/** What the mission game read in the pilot's words, from the worker; see mission.ts. */
-/** `line`: the id of a line signed ahead of time that says what the answer says (missionLines BANK), or "" */
+/**
+ * What the mission game read in the pilot's words, from the worker; see mission.ts.
+ * `line`: the id of a line signed ahead of time that says what the answer says (missionLines BANK), or ""
+ */
 export type GameEvent = { steer: "none" | "problem"; answer: number; crew: string; line?: string };
 
+/** The AI partner's next line, given the conversation so far (oldest first). */
 export async function replyTo(
-  turns: { who: "you" | "them"; text: string }[],
+  turns: readonly { who: "you" | "them"; text: string }[],
   opts: { signal?: AbortSignal; note?: string } = {},
 ): Promise<{ text: string; event: GameEvent | null }> {
   let r: Response;
@@ -92,7 +119,7 @@ export async function replyTo(
     r = await fetch(`${SIGN_SPEAK_WORKER}/talk/reply?demo=1`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ turns: turns.slice(-16), ...(opts.note ? { game: { note: opts.note } } : {}) }),
+      body: JSON.stringify({ turns: turns.slice(-REPLY_TURNS), ...(opts.note ? { game: { note: opts.note } } : {}) }),
       signal: opts.signal,
     });
   } catch (e) {
@@ -101,7 +128,7 @@ export async function replyTo(
   }
   const body = (await r.json().catch(() => ({}))) as { text?: string; code?: string; event?: GameEvent };
   if (r.ok && body.text) return { text: body.text, event: body.event ?? null };
-  if (body.code === "daily_limit" || body.code === "out_of_quota") throw new Error("Today's allowance for this demo is used up. Try again tomorrow.");
+  if (body.code === "daily_limit" || body.code === "service_limit" || body.code === "out_of_quota") throw new Error("Today's allowance for this demo is used up. Try again tomorrow.");
   throw new Error("Mission Control could not answer. Try again.");
 }
 
@@ -164,11 +191,6 @@ const SIGN_GAP_MS = 700;
  */
 type Mint = { secret?: string; proxied?: boolean; call_url: string; ice_servers?: RTCIceServer[]; max_seconds?: number; session_id?: string };
 
-/**
- * Read signing from a camera until stopped. A session lasts up to the
- * worker's `max_seconds` (2 minutes on the demo allowance); a new one is
- * opened when it runs out, for as long as this is running.
- */
 /** Sign-Speak's call id: the last part of the call's Location URL */
 function callId(url: string | null): string | undefined {
   if (!url) return undefined;
@@ -202,6 +224,11 @@ type Call = {
   render: Render | null;
 };
 
+/**
+ * Read signing from a camera until stopped. A session lasts up to the
+ * worker's `max_seconds` (2 minutes on the demo allowance); a new one is
+ * opened when it runs out, for as long as this is running.
+ */
 export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions = {}): Reader {
   let alive = true;
   let current: Call | null = null;
@@ -240,10 +267,7 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
       /* closed */
     }
     // give back the unused seconds and the slot
-    if (!c.sessionId) return Promise.resolve();
-    return fetch(`${SIGN_SPEAK_WORKER}/realtime/end?session=${encodeURIComponent(c.sessionId)}`, { method: "POST", keepalive: true })
-      .then(() => undefined)
-      .catch(() => undefined);
+    return c.sessionId ? freeSession(c.sessionId) : Promise.resolve();
   }
 
   async function open() {
@@ -259,14 +283,14 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
       let { r, a } = await mint();
       // the last session's slot can take a moment to free: one more try
       if (r.status === 429 && (a.code === "already_live" || a.code === "busy")) {
-        await new Promise((res) => setTimeout(res, 1500));
+        await wait(SLOT_RETRY_MS);
         if (!alive) return;
         ({ r, a } = await mint());
       }
       const viaWorker = a.proxied === true && !!a.call_url?.startsWith(`${SIGN_SPEAK_WORKER}/realtime/call?`);
       if (!r.ok || !a.call_url || (!a.secret && !viaWorker)) throw new Error(refusal(a.code));
       if (!alive) {
-        if (a.session_id) void fetch(`${SIGN_SPEAK_WORKER}/realtime/end?session=${encodeURIComponent(a.session_id)}`, { method: "POST", keepalive: true });
+        if (a.session_id) void freeSession(a.session_id);
         return;
       }
       const pc = new RTCPeerConnection({ iceServers: a.ice_servers ?? [] });
@@ -274,9 +298,6 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
       const told = new Set<string>();
       const me: Call = { pc, dc, callUrl: null, requestId: undefined, sessionId: a.session_id, timer: 0, admitted: false, hasAvatar: false, render: null };
       current = me;
-      const send = (ev: Record<string, unknown>) => {
-        if (dc.readyState === "open") dc.send(JSON.stringify({ ...ev, event_id: crypto.randomUUID() }));
-      };
       if (opts.turns && opts.avatar) {
         pc.ontrack = (e) => {
           if (e.track.kind !== "video" || current !== me) return;
@@ -296,7 +317,7 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
           me.admitted = true;
           on.state("reading");
           // (in turns a message that is already being signed starts here; otherwise `begin` starts it)
-          if (!opts.turns || signing) send({ type: "slr.start" });
+          if (!opts.turns || signing) sendEvent(dc, { type: "slr.start" });
           admitWaiters.forEach((w) => w());
           admitWaiters.clear();
         } else if (msg.type === "slg.render.started") {
@@ -341,7 +362,7 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
           if (done && opts.turns) {
             awaiting = false;
             on.settled?.();
-          } else if (done) send({ type: "slr.start" }); // keep reading
+          } else if (done) sendEvent(dc, { type: "slr.start" }); // keep reading
         } else if (msg.type === "error") {
           // (in turns, a start or stop that came at the wrong moment is not the call failing)
           if (opts.turns && !msg.error?.fatal) return;
@@ -355,7 +376,7 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
       await pc.setLocalDescription(await pc.createOffer());
       await new Promise<void>((res) => {
         if (pc.iceGatheringState === "complete") return res();
-        const to = setTimeout(res, 3000);
+        const to = setTimeout(res, ICE_GATHER_MS);
         pc.addEventListener("icegatheringstatechange", () => {
           if (pc.iceGatheringState === "complete") {
             clearTimeout(to);
@@ -363,6 +384,8 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
           }
         });
       });
+      // (stopped while the network paths were gathered: stop() has given the session back, and nothing more is sent)
+      if (!alive || current !== me) return;
       const c = await fetch(a.call_url, {
         method: "POST",
         headers: a.secret ? { Authorization: `Bearer ${a.secret}`, "Content-Type": "application/sdp" } : { "Content-Type": "application/sdp" },
@@ -398,7 +421,7 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
         }
         void hangUp().then(() => open());
       };
-      me.timer = window.setTimeout(() => renew(opts.turns ? 12 : 0), Math.max(10, (a.max_seconds ?? 120) - (opts.turns ? 16 : 3)) * 1000);
+      me.timer = window.setTimeout(() => renew(opts.turns ? RENEW_SLACK_S : 0), Math.max(10, (a.max_seconds ?? SESSION_DEFAULT_S) - (opts.turns ? RENEW_LEAD_TURNS_S : RENEW_LEAD_S)) * 1000);
     } catch (e) {
       void hangUp();
       if (alive) on.state("error", e instanceof Error ? e.message : "Sign-Speak could not be reached.");
@@ -407,7 +430,7 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
 
   const say = (ev: Record<string, unknown>) => {
     const c = current;
-    if (c?.admitted && c.dc.readyState === "open") c.dc.send(JSON.stringify({ ...ev, event_id: crypto.randomUUID() }));
+    if (c?.admitted) sendEvent(c.dc, ev);
   };
 
   void open();
@@ -417,9 +440,9 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
       signing = false;
       admitWaiters.forEach((w) => w());
       admitWaiters.clear();
-      if (current?.dc.readyState === "open") {
+      if (current) {
         try {
-          current.dc.send(JSON.stringify({ type: "slr.stop", event_id: crypto.randomUUID() }));
+          sendEvent(current.dc, { type: "slr.stop" });
         } catch {
           /* closing */
         }
@@ -431,7 +454,7 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
       if (!opts.turns || signing || !alive) return;
       signing = true;
       // (the frames from just before, so the first sign is whole)
-      say({ type: "slr.start", preroll_frames: 8 });
+      say({ type: "slr.start", preroll_frames: PREROLL_FRAMES });
     },
     end() {
       if (!opts.turns || !signing) return;
@@ -468,7 +491,7 @@ export function readSigning(stream: MediaStream, on: Reading, opts: ReadOptions 
           endRender(c);
         }, SIGN_START_MS);
         c.render = r;
-        say({ type: "slg.render", text: text.slice(0, 2000) });
+        say({ type: "slg.render", text: text.slice(0, LIVE_TEXT_MAX) });
       });
     },
   };
